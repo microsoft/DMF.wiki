@@ -1,5 +1,3 @@
-Welcome to the DMF wiki!
-
 # Driver Module Framework (DMF)
 
 DMF is an extension to WDF that enables extra functionality for a WDF driver developer. It helps developers write any type of WDF driver better and faster.  
