@@ -101,6 +101,9 @@ This Module allows the Client to easily write data to the Windows Crash Dump fil
 [Dmf_IoctlHandler](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_IoctlHandler.md)<br>
 This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
 
+[Dmf_InterruptResource](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_InterruptResource.md)<br>
+This Module allows a Client to easily connect to an interrupt and receive callbacks using any combination of ISR, DPC or PASSIVE_LEVEL callbacks. 
+
 [Dmf_NotifyUserWithEvent](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_NotifyUserWithEvent.md)<br>
 This Module allows the Client to easily set up an event in Kernel-mode that is also accessible in User-mode. It saves the Client from having to write code that is duplicated often.
 
