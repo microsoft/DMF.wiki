@@ -58,7 +58,7 @@ This Module allows the Client to communicate with an SPI bus that is exposed by 
 
 ### Category: *Task Execution*<br>
 
-[Dmf_QueuedWorkitem](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_QueuedWorkitem.md)<br>
+[Dmf_QueuedWorkitem](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_QueuedWorkItem.md)<br>
 This Module provides functionality similar to a WDFWORKITEM. However, it differs in these ways: 1. The deferred call will execute exactly the number of times that the Client has enqueued it. The Client does not need to track if the deferred call was already enqueued. The Module performs that housekeeping. 2. The order in which the deferred calls happen is exactly the in the order in which the calls are enqueued. 3. Client may wait for the deferred call to execute without explicitly creating and setting an event.
 
 [Dmf_ScheduledTask](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ScheduledTask.md)<br>
@@ -101,7 +101,7 @@ This Module allows the Client to easily write data to the Windows Crash Dump fil
 [Dmf_IoctlHandler](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_IoctlHandler.md)<br>
 This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
 
-[Dmf_InterruptResource](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Library/Dmf_InterruptResource.md)<br>
+[Dmf_InterruptResource](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_InterruptResource.md)<br>
 This Module allows a Client to easily connect to an interrupt and receive callbacks using any combination of ISR, DPC or PASSIVE_LEVEL callbacks. 
 
 [Dmf_NotifyUserWithEvent](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_NotifyUserWithEvent.md)<br>
@@ -139,13 +139,13 @@ Provides a classic hash table. The size of the table as well as the size of each
 
 ### Category: *Template*<br>
 
-[Dmf_OsrFx2](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Template/Dmf_OsrFx2.md)<br>
+[Dmf_OsrFx2](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_OsrFx2.md)<br>
 This Module contains the functionality provided by the OSR USB FX2 sample function driver provided on MSDN samples. This Module is a good example of a "driver as a Module".
 
-[Dmf_Template](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Template/Dmf_Template.md)<br>
+[Dmf_Template](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_Template.md)<br>
 This Module a Module that simply contains all the sections that a Module’s file contains. It also contains all the signatures for all the possible DMF/WDF callback functions. Programmers can copy these signatures when adding a new callback to a Module.
 
-[Dmf_ToasterBus](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Template/Dmf_ToasterBus.md)<br>
+[Dmf_ToasterBus](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_ToasterBus.md)<br>
 This Module contains the functionality exposed by the WDF ToasterBus sample.
 
 ## Samples<br>
