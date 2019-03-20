@@ -19,7 +19,8 @@ The [Documentation](https://github.com/Microsoft/DMF/tree/master/Dmf/Documentati
 
 ## Module Documentation
 Each DMF Module has an associated .md file that explains the Module. 
-Here is the list of all Modules available in the library.
+Here is the list of all Modules available in the library:
+(Note: Unless otherwise indicated, Modules are capable of being loaded dynamically.)
 
 ### Category: *Targets*<br>
 
@@ -46,6 +47,7 @@ This Module contains code that builds and send requests (read/write/IOCTL). It c
 
 [Dmf_ResourceHub](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ResourceHub.md)<br>
 This Module allows the Client to communicate with a Resource Hub WDFIOTARGET. The Module contains all the code need to parse the type resource and other information.
+*Dynamic: No*
 
 [Dmf_SpbTarget](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpbTarget.md)<br>
 This Module allows the Client to communicate with any SPB target. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write buffers via SPB protocol.
@@ -100,6 +102,7 @@ This Module allows the Client to communicate with the device interfaces exposed 
 
 [Dmf_CrashDump](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_CrashDump.md)<br>
 This Module allows the Client to easily write data to the Windows Crash Dump file when the system crashes. This Module exposes a ring-buffer so that the Client can simply write data to the ring-buffer at different checkpoints. (Older data is automatically removed when the ring-buffer becomes full.) If the system crashes the entire ring-buffer is reordered so that the earliest entry is listed first. Then, the entire ring-buffer is written to the crash dump file. Optionally, the Client can write other data to the Crash Dump file.
+*Dynamic: No*
 
 [Dmf_IoctlHandler](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_IoctlHandler.md)<br>
 This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
@@ -117,7 +120,11 @@ This Module allows a Client to specify that is able to enqueue a specific number
 This Module allows the Client to easily create and destroy PDOs.
 
 [Dmf_Registry](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Registry.md)<br>
-This Module has many functions that allow the Client to work easily with the Registry. It has Methods that allow the Client to specify various conditions under which operations that depend on Registry entries will occur. It also allows the Client to easily query and validate Registry entries using a single line of code. Furthermore, it has functions that allow the Client to write an entire tree of Registry entries listed in a table.
+This Module has many functions that allow the Client to work easily with the Registry. It has Methods that allow the Client to specify various conditions under which operations that depend on Registry entries will occur. It also allows the Client to easily query and validate Registry entries using a single line of code. Furthermore, it has functions that allow 
+the Client to write an entire tree of Registry entries listed in a table.
+
+[Dmf_String](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_String.md)<br>
+This Module contains various Methods that provide support for working with strings of various types. For example, it contains a Method that allows a Client to search a list of strings. It is anticipated that other similar Methods will be added over time.
 
 [Dmf_SmbiosWmi](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SmbiosWmi.md)<br>
 This Module allows the Client to read the SMBIOS data which the Module retrieves using WMI.
@@ -126,6 +133,13 @@ This Module allows the Client to read the SMBIOS data which the Module retrieves
 This Module allows the Client work with the WMI API easily.
 
 ### Category: *Hid*<br>
+
+[Dmf_HidPortableDeviceButtons](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HidPortableDeviceButtons.md)<br>
+This Module exposes a HID devices of type "HID Portable Device Buttons".
+*Dynamic: No*
+
+[Dmf_VirtualHidKeyboard](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidKeyboard.md)<br>
+This Module is an example of how to create a Virtual HID device using Dmf_VirtualHidDeviceVhf.
 
 [Dmf_VirtualHidAmbientLightSensor](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidAmbientLightSensor.md)<br>
 This Module exposes a Virtual HID Ambient Light Sensor (ALS).
