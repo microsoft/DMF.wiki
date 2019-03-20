@@ -156,8 +156,26 @@ Provides a classic hash table. The size of the table as well as the size of each
 
 ### Category: *Template*<br>
 
+[Dmf_LegacyProtocol](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyProtocol.md)<br>
+This Module shows how to write a Protocol Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
+
+[Dmf_LegacyTransportA](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyTransportA.md)<br>
+This Module shows how to write a Transport Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
+
+[Dmf_LegacyTransportB](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyTransportB.md)<br>
+This Module shows how to write a Transport Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
+
 [Dmf_OsrFx2](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_OsrFx2.md)<br>
 This Module contains the functionality provided by the OSR USB FX2 sample function driver provided on MSDN samples. This Module is a good example of a "driver as a Module".
+
+[Dmf_SampleInterfaceProtocol1](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_SampleInterfaceProtocol1.md)<br>
+This Module shows how to write a Protocol Module using DMF's Protocol/Transport Module support. (See the sample named, InterfaceSample1 for more information and example usage.)
+
+[Dmf_SampleInterfaceTransport1](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_SampleInterfaceTransport1.md)<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named, InterfaceSample1 for more information and example usage.)
+
+[Dmf_SampleInterfaceTransport2](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_SampleInterfaceTransport2.md)<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named, InterfaceSample1 for more information and example usage.)
 
 [Dmf_Template](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_Template.md)<br>
 This Module a Module that simply contains all the sections that a Module’s file contains. It also contains all the signatures for all the possible DMF/WDF callback functions. Programmers can copy these signatures when adding a new callback to a Module.
