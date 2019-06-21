@@ -6,7 +6,7 @@ DMF as a framework allows creation of WDF objects called DMF Modules. The code f
 
 DMF does not replace WDF. DMF is a second framework that is used with WDF. The developer leveraging DMF still uses WDF and all its primitives to write device drivers.  
 
-The source code for both the framework and Modules written using the framework are released. 
+The source code for both the framework and Modules written using the framework is released. 
 
 Introduction Video from 2018 WinHEC:<br>
 www.WinHEC.com (See the video titled, "Introduction to Driver Module Framework".)
@@ -15,7 +15,7 @@ This blog post provides more information:
 https://blogs.windows.com/buildingapps/2018/08/15/introducing-driver-module-framework/
 
 ## Documentation
-The [Documentation](https://github.com/Microsoft/DMF/tree/master/Dmf/Documentation) folder has detailed information about the framework and how to use it. Framework documentation is provided in both [MSWord](https://github.com/Microsoft/DMF/blob/master/Dmf/Documentation/Driver%20Module%20Framework.docx) and [Markdown](https://github.com/Microsoft/DMF/blob/master/Dmf/Documentation/Driver%20Module%20Framework.md) formats.
+The [Documentation](https://github.com/Microsoft/DMF/tree/master/Dmf/Documentation) folder has detailed information about the framework and how to use it. Framework documentation is provided in Markdown (https://github.com/Microsoft/DMF/blob/master/Dmf/Documentation/Driver%20Module%20Framework.md) format.
 
 ## Module Documentation
 Each DMF Module has an associated .md file that explains the Module. 
