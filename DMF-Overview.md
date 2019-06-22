@@ -165,8 +165,10 @@ Provides a classic hash table. The size of the table as well as the size of each
 ### Category: *Protocols*<br>
 
 [**Dmf_ComponentFimrwareUpdate**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ComponentFimrwareUpdate.md) **(UMDF only)**<br>
-This Module implements the Component Firmware Update protocol. This protocol standardizes the way in which firmware is
-downloaded to a device.
+This Module implements the Component Firmware Update (CFU) protocol. This protocol standardizes the way in which firmware is
+downloaded to a device. For detailed information and source code for CFU, please look here:<br>
+[Information about Component Firmware Update (CFU)](https://blogs.windows.com/windowsdeveloper/2018/10/17/introducing-component-firmware-update/#M84zRDgZAQeRmz9l.97)<br>
+[Source code for CFU](https://github.com/Microsoft/CFU/)<br>
 
 [**Dmf_ComponentFimrwareUpdateHidTransport**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ComponentFimrwareUpdate.md) **(UMDF only)**<br>
 This Module implements the Component Firmware Update protocol over a HID transport. 
