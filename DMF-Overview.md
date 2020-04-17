@@ -38,16 +38,23 @@ This Module allows a Client to query ACPI in various ways. This Module allows th
 [**Dmf_ContinuousRequestTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ContinuousRequestTarget.md)<br>
 This Module allows the Client to easily communicate with an underlying WDFIOTARGET. Two modes are supported: (1) The Client can either call synchronous routines using input/output buffers. (2) The Client can specify the number of asynchronous operations that are automatically created/sent/received to the underlying WDFIOTARGET. In the second case, the Client specifies the sizes of the input/output buffers. The Module creates the buffers as specified. Then, prior to sending an input buffer to the WDFIOTARGET, the Client’s input buffer callback function is called where the Client populates the input buffer that is sent. When an output buffer is received, it is sent to the Client’s output buffer callback function where the Client may retrieve the contents of the output buffer.
 
-[**Dmf_DeviceInterfaceTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceTarget.md)<br>
-The Module allows the Client to specify the GUID of a device interface The Module registers for a PnP Notification for when that device interface appears/disappears. When the device interface appears, the Module automatically opens the corresponding WDFIOTARGET. When the device interface disappears, the Module automatically closes the corresponding WDFIOTARGET. Methods are provided that allow the Client to send/receive WDFREQUESTS to that target. Furthermore, it is possible to set up a stream of asynchronous WDFREQUESTS that are automatically created/sent/received to the WDFIOTARGET.
+[**Dmf_DefaultTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DefaultTarget.md)<br>
+This Module allows the Client to send requests to its default target. Synchronous/asynchronous and continuous requests are supported.
 
-[**Dmf_GpioTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_GpioTarget.md) **(KMDF only)**<br>
+[**Dmf_DeviceInterfaceTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceTarget.md)<br>
+The Module allows the Client to specify the GUID of a device interface The Module registers for a PnP Notification for when that device interface appears/disappears. When the device interface appears, the Module automatically opens the corresponding WDFIOTARGET. When the device interface disappears, the Module automatically closes the corresponding WDFIOTARGET. Methods are provided that allow the Client to send requests to that target. Furthermore, it is possible to set up a stream of asynchronous WDFREQUESTS that are automatically created/sent/received to the WDFIOTARGET.
+
+[**Dmf_DeviceInterfaceMultipleTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceMultipleTarget.md) **(KMDF only)**<br>
+This Module is the similar to Dmf_DeviceInterfaceTarget but it allows a the Client to easily send requests to
+multiple instances of the same device interface. Each instance is identified using a unique handle and the Client is able to easily manage the asynchronous arrival/removal of each instance. Run-down protection is supported on a per-instance basis.  Synchronous/asynchronous and continuous requests are supported. Only KMDF is supported but like Dmf_DeviceInterfaceTarget it is possible to add support for User-mode.
+
+[**Dmf_GpioTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_GpioTarget.md)<br>
 This Module allows the Client to communicate with the GPIO pins exposed by the GPIO WDFIOTARGET. This Module automatically looks for the GPIO resources and opens the appropriate targets based on settings set by the Client.
 
 [**Dmf_HidTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HidTarget.md)<br>
 This Module allows the Client to communicate with an underlying HID WDFIOTARGET. Methods are provided that allow the Client to work with input/output/feature reports. This Module automatically opens HID WDFIOTARGETs as they appear. It queries each one to determine if it matches parameters specified by the Client. If so, the Module opens that WDFIOTARGET and prepares it for use by the Client.
 
-[**Dmf_I2cTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_I2cTarget.md) **(KMDF only)**<br>
+[**Dmf_I2cTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_I2cTarget.md)<br>
 This Module allows the Client to communicate with an I2C bus that is exposed by SPB. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write I2C data.
 
 [**Dmf_RequestTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_RequestTarget.md)<br>
@@ -57,11 +64,11 @@ This Module contains code that builds and send requests (read/write/IOCTL). It c
 This Module allows the Client to communicate with a Resource Hub WDFIOTARGET. The Module contains all the code need to parse the type resource and other information.
 **Dynamic: No**
 
-[**Dmf_SpbTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpbTarget.md) **(KMDF only)**<br>
-This Module allows the Client to communicate with any SPB target. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write buffers via SPB protocol.
-
 [**Dmf_SelfTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SelfTarget.md) **(KMDF only)**<br>
-This Module allows the Client to send requests to its own stack.
+This Module allows the Client to send requests to its own stack. Synchronous/asynchronous and continuous requests are supported.
+
+[**Dmf_SpbTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpbTarget.md)<br>
+This Module allows the Client to communicate with any SPB target. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write buffers via SPB protocol.
 
 [**Dmf_SerialTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SerialTarget.md) **(KMDF only)**<br>
 This Module allows the Client to specify the parameters of the Serial IO Stream target to open. Then, it provides Methods that expose the functionality of DMF_RequestStream to that Serial IO Target.
@@ -80,7 +87,7 @@ This Module provides functionality similar to a WDFWORKITEM. However, it differs
 [**Dmf_ScheduledTask**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ScheduledTask.md)<br>
 This Module allows the Client to specify that an operation should happen a single time, either for the lifetime of the machine or for the current boot cycle. There are options for retrying the operation in case of failure or, even success. The Module takes care of all the housekeeping tasks needed to perform the required functionality. For example, the Module will remember that an operation has occurred on a machine by writing a flag to the Registry and automatically reading that same flag every time the Module is instantiated.
 
-[**Dmf_Thread**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Thread.md) **(KMDF only, UMDF pending)**<br>
+[**Dmf_Thread**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Thread.md)<br>
 This Module allows a Client to specify that a callback function is called whenever there is work for that callback function to perform. This Module creates a Thread and two events: 1. A stop event that tells the thread when it should stop. 2. A work event that indicates when work needs to be done. The thread waits on the two events. When the work event is set, the Client’s callback function is called so that the Client can do work. A Method is provided that tells the Module that work is ready to be done. This is a common programming pattern.
 
 ### Category: *Buffers*<br>
@@ -130,14 +137,17 @@ This Module allows a Client to specify that is able to enqueue a specific number
 [**Dmf_Pdo**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Pdo.md) **(KMDF only)**<br>
 This Module allows the Client to easily create and destroy PDOs.
 
-[**Dmf_Registry**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Registry.md) **(KMDF only, UMDF pending)**<br>
+[**Dmf_Registry**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Registry.md)<br>
 This Module has many functions that allow the Client to work easily with the Registry. It has Methods that allow the Client to specify various conditions under which operations that depend on Registry entries will occur. It also allows the Client to easily query and validate Registry entries using a single line of code. Furthermore, it has functions that allow 
 the Client to write an entire tree of Registry entries listed in a table.
+
+[**Dmf_Rundown**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Rundown.md)<br>
+This Module allows a Client to easily implement run-down support to protect any resource. DMF provides run-down support internally to protect the Module Context using Open/Close callbacks. In some cases, however, it is necessary for the Client to implement run-down support for other resources. Use this Module to do so. For an example of how to use this Module, see DMF_DeviceInterfaceMultipleTarget.
 
 [**Dmf_SmbiosWmi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SmbiosWmi.md)<br>
 This Module allows the Client to read the SMBIOS data which the Module retrieves using WMI.
 
-[**Dmf_String**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_String.md)<br>
+[**Dmf_String**](https://github.com/microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/DMF_String.md)<br>
 This Module contains various Methods that provide support for working with strings of various types. For example, it contains a Method that allows a Client to search a list of strings. It is anticipated that other similar Methods will be added over time.
 
 [**Dmf_Wmi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Wmi.md) **(KMDF only)**<br>
@@ -149,8 +159,8 @@ This Module allows the Client work with the WMI API easily.
 This Module exposes a HID devices of type "HID Portable Device Buttons".
 **Dynamic: No**
 
-[**Dmf_VirtualHidKeyboard**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidKeyboard.md) **(KMDF only)**<br>
-This Module is an example of how to create a Virtual HID device using Dmf_VirtualHidDeviceVhf.
+[**Dmf_VirtualHidAmbientColorSensor**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidAmbientColorSensor.md) **(KMDF only)**<br>
+This Module exposes a Virtual HID Ambient Color Sensor (ALS).
 
 [**Dmf_VirtualHidAmbientLightSensor**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidAmbientLightSensor.md) **(KMDF only)**<br>
 This Module exposes a Virtual HID Ambient Light Sensor (ALS).
@@ -160,6 +170,10 @@ This Module is a wrapper around the VHF API. Modules use this Module as a Child 
 
 [**Dmf_VirtualHidKeyboard**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidKeyboard.md) **(KMDF only)**<br>
 This Module is an example of how to create a Virtual HID device using Dmf_VirtualHidDeviceVhf.
+
+[**Dmf_VirtualHidMini**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_VirtualHidMini.md)<br>
+Modules use this Module as a Child Module to create virtual HID devices. Those parent Modules expose Methods that are specific to that virtual HID device. Other Virtual HID Modules use this Module as a Child Module. This Module exposes the 
+behavior of the VHIDMINI sample in MSDN. It allows a Client to write a Virtual HID device driver that runs in both Kernel and User-mode.
 
 ### Category: *Data Structures*<br>
 [**Dmf_HashTable**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_HashTable.md)<br>
@@ -178,14 +192,8 @@ This Module implements the Component Firmware Update protocol over a HID transpo
 
 ### Category: *Template*<br>
 
-[**Dmf_LegacyProtocol**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyProtocol.md)<br>
-This Module shows how to write a Protocol Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
-
-[**Dmf_LegacyTransportA**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyTransportA.md)<br>
-This Module shows how to write a Transport Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
-
-[**Dmf_LegacyTransportB**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_LegacyTransportB.md)<br>
-This Module shows how to write a Transport Module using DMF's legacy Protocol/Transport Module support. (See the sample named, LegacyProtocolTransport for more information and example usage.)
+[**Dmf_NonPnp**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_NonPnp.md)<br>
+This Module is used by the Non-PnP sample.
 
 [**Dmf_OsrFx2**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_OsrFx2.md)<br>
 This Module contains the functionality provided by the OSR USB FX2 sample function driver provided on MSDN samples. This Module is a good example of a "driver as a Module".
@@ -199,8 +207,31 @@ This Module shows how to write a Transport Module using DMF's Protocol/Transport
 [**Dmf_SampleInterfaceTransport2**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_SampleInterfaceTransport2.md)<br>
 This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named, InterfaceSample1 for more information and example usage.)
 
+[**Dmf_SampleInterfaceLowerProtocol**]<br>
+This Module shows how to write an n-layer Protocol Module using DMF's Protocol/Transport Module support. (See the sample 
+named InterfaceSample2 for more information and example usage.)
+
+[**Dmf_SampleInterfaceLowerTransport1**]<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named InterfaceSample2 for more information and example usage.)
+
+[**Dmf_SampleInterfaceLowerTransport2**]<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named InterfaceSample2 for more information and example usage.)
+
+[**Dmf_SampleInterfaceUpperProtocol**]<br>
+This Module shows how to write an n-layer Protocol Module using DMF's Protocol/Transport Module support. (See the sample named InterfaceSample2 for more information and example usage.)
+
+[**Dmf_SampleInterfaceUpperTransport1**]<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named InterfaceSample2 for more information and example usage.)
+
+[**Dmf_SampleInterfaceUpperTransport2**]<br>
+This Module shows how to write a Transport Module using DMF's Protocol/Transport Module support. (See the sample named InterfaceSample2 for more information and example usage.)
+
 [**Dmf_Template**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_Template.md)<br>
 This Module a Module that simply contains all the sections that a Module’s file contains. It also contains all the signatures for all the possible DMF/WDF callback functions. Programmers can copy these signatures when adding a new callback to a Module.
 
 [**Dmf_ToasterBus**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_ToasterBus.md)<br>
 This Module contains the functionality exposed by the WDF ToasterBus sample.
+
+[**Dmf_VirtualHidMiniSample**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_VirtualHidMiniSample.md)<br>
+This Module shows how to use the Dmf_VirtualHidMini to write a driver for a Virtual HID device that runs in both Kernel and User-mode.
+
