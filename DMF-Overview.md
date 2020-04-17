@@ -14,6 +14,9 @@ www.WinHEC.com (See the video titled, "Introduction to Driver Module Framework".
 This blog post provides more information: 
 https://blogs.windows.com/buildingapps/2018/08/15/introducing-driver-module-framework/
 
+## Questions/Feedback
+Please send email to: dmf-feedback@microsoft.com
+
 ## **Sample Drivers**<br>
 [**DmfSamples**](https://github.com/Microsoft/DMF/tree/master/DmfSamples) has all the sample drivers that show in incremental steps how to use DMF in a driver. 
 
