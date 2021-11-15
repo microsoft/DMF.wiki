@@ -92,16 +92,16 @@ This Module allows a Client to specify that a callback function is called whenev
 
 ### Category: *Buffers*<br>
 
-[**Dmf_BufferPool**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_BufferPool.md)<br>
+[**Dmf_BufferPool**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_BufferPool.md)<br>
 Provides a list of zero or more pre-allocated buffers. The buffers each have an optional Client Context. The buffers also have sentinels to guard against buffer overrun. These sentinels are checked every time the buffer is used so that when an overrun error happens it can be immediately detected. Furthermore, each buffer can be added to the list in such a way that it is automatically removed from the list after a certain time (on a buffer by buffer basis). This data structure is used by many other Modules. The list is backed up by an optional lookaside list that can allocate buffers when the list of buffers becomes empty and new buffers are needed.
 
-[**Dmf_BufferQueue**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_BufferQueue.md)<br>
+[**Dmf_BufferQueue**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_BufferQueue.md)<br>
 This data structure is composed of two DMF_BufferPool instances. One is a list of pre-allocated empty buffers (Producer) and the other is an empty list (Consumer). This Module is often used when a Client needs to create a work queue. When the Client has work to add to the queue, the Client removes a pre-allocated buffer from the Producer, populates it with the work to be done and writes the buffer to the Consumer list. Later, the buffer is removed the from the Consumer list, the indicated work is completed and the buffer is returned to the Producer list. Of course, since this data structure is built using DMF_BufferList, all operations are bounds checked to detect corruption.
 
 [**Dmf_PingPongBuffer**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_PingPongBuffer.md)<br>
 Provides a “ping-pong” buffer that allows the Client to easily parse unstructured data into packets where one buffer (ping) holds the last full buffer and the other buffer (pong) holds the current incomplete buffer. The Client can read from the complete buffer while another part of the Client code continues populating the incomplete buffer.
 
-[**Dmf_RingBuffer**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_RingBuffer.md)<br>
+[**Dmf_RingBuffer**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_RingBuffer.md)<br>
 Provides a classic ring-buffer data structure. The number of ring-buffer entries as well as the size of each entry is provided by the Client. Additional enhancements include an “infinite” mode that automatically removes the oldest ring-buffer element when a new element is added to a full ring-buffer. Also, each record of the ring-buffer can be populated from a table of addresses and lengths. This is useful when reading/writing structures such as protocol headers where a single copy into the ring-buffer element’s buffer is not sufficient. Also, there is a Method that allows the Client to enumerate all the ring-buffer elements and, optionally, perform an operation on zero, one or more of the elements in the ring-buffer.
 
 [**Dmf_ThreadedBufferQueue**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ThreadedBufferQueue.md)<br>
@@ -122,7 +122,7 @@ This Module allows the Client to easily write data to the Windows Crash Dump fil
 [**Dmf_CmApi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_CmApi.md) **(UMDF only)**<br>
 This Module allows the Client to work with CM API. Methods in this Module perform common operations that require multiple steps using the CM API.
 
-[**Dmf_IoctlHandler**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_IoctlHandler.md)<br>
+[**Dmf_IoctlHandler**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_IoctlHandler.md)<br>
 This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
 
 [**Dmf_InterruptResource**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_InterruptResource.md) **(KMDF only)**<br>
@@ -147,7 +147,7 @@ This Module allows a Client to easily implement run-down support to protect any 
 [**Dmf_SmbiosWmi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SmbiosWmi.md)<br>
 This Module allows the Client to read the SMBIOS data which the Module retrieves using WMI.
 
-[**Dmf_String**](https://github.com/microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/DMF_String.md)<br>
+[**Dmf_String**](https://github.com/microsoft/DMF/blob/master/Dmf/Modules.Library/DMF_String.md)<br>
 This Module contains various Methods that provide support for working with strings of various types. For example, it contains a Method that allows a Client to search a list of strings. It is anticipated that other similar Methods will be added over time.
 
 [**Dmf_Wmi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Wmi.md) **(KMDF only)**<br>
@@ -176,7 +176,7 @@ Modules use this Module as a Child Module to create virtual HID devices. Those p
 behavior of the VHIDMINI sample in MSDN. It allows a Client to write a Virtual HID device driver that runs in both Kernel and User-mode.
 
 ### Category: *Data Structures*<br>
-[**Dmf_HashTable**](https://github.com/Microsoft/DMF/blob/master/Dmf/Framework/Modules.Core/Dmf_HashTable.md)<br>
+[**Dmf_HashTable**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HashTable.md)<br>
 Provides a classic hash table. The size of the table as well as the size of each record is defined by the Client.
 
 ### Category: *Protocols*<br>
@@ -234,4 +234,3 @@ This Module contains the functionality exposed by the WDF ToasterBus sample.
 
 [**Dmf_VirtualHidMiniSample**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_VirtualHidMiniSample.md)<br>
 This Module shows how to use the Dmf_VirtualHidMini to write a driver for a Virtual HID device that runs in both Kernel and User-mode.
-
