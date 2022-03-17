@@ -45,7 +45,7 @@ This Module allows the Client to send requests to its default target. Synchronou
 The Module allows the Client to specify the GUID of a device interface The Module registers for a PnP Notification for when that device interface appears/disappears. When the device interface appears, the Module automatically opens the corresponding WDFIOTARGET. When the device interface disappears, the Module automatically closes the corresponding WDFIOTARGET. Methods are provided that allow the Client to send requests to that target. Furthermore, it is possible to set up a stream of asynchronous WDFREQUESTS that are automatically created/sent/received to the WDFIOTARGET.
 
 [**Dmf_DeviceInterfaceMultipleTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceMultipleTarget.md)<br>
-This Module is the similar to Dmf_DeviceInterfaceTarget but it allows a the Client to easily send requests to
+This Module is similar to Dmf_DeviceInterfaceTarget but it allows the Client to easily send requests to
 multiple instances of the same device interface. Each instance is identified using a unique handle and the Client is able to easily manage the asynchronous arrival/removal of each instance. Run-down protection is supported on a per-instance basis.  Synchronous/asynchronous and continuous requests are supported. Only KMDF is supported but like Dmf_DeviceInterfaceTarget it is possible to add support for User-mode.
 
 [**Dmf_GpioTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_GpioTarget.md)<br>
