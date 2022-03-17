@@ -73,7 +73,7 @@ This Module allows the Client to send requests to its own stack. Synchronous/asy
 [**Dmf_SerialTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SerialTarget.md) **(KMDF only)**<br>
 This Module allows the Client to specify the parameters of the Serial IO Stream target to open. Then, it provides Methods that expose the functionality of DMF_RequestStream to that Serial IO Target.
 
-[**Dmf_SpiTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpiTarget.md) **(KMDF only)**<br>
+[**Dmf_SpiTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpiTarget.md)<br>
 This Module allows the Client to communicate with an SPI bus that is exposed by SPB. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write SPI data.
 
 [**Dmf_SymbolicLinkTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpiTarget.md) **(UMDF only)**<br>
@@ -260,3 +260,19 @@ This Module contains the functionality exposed by the WDF ToasterBus sample.
 
 [**Dmf_VirtualHidMiniSample**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Template/Dmf_VirtualHidMiniSample.md)<br>
 This Module shows how to use the Dmf_VirtualHidMini to write a driver for a Virtual HID device that runs in both Kernel and User-mode.
+
+### Category: *Sensors*<br>
+
+[**Dmf_ActivitySensor**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_ActivitySensor.md) **(UMDF only)**<br>
+This Module implements support for an "Activity" sensor device using the WinRT API. This Module is a good example of how to use WinRT inside of a DMF Module.
+
+[**Dmf_HingeAngle**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HingeAngle.md) **(UMDF only)**<br>
+This Module implements support for a "Hinge Angle" sensor device using the WinRT API. This Module is a good example of how to use WinRT inside of a DMF Module.
+
+[**Dmf_SimpleOrientation**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SimpleOrientation.md) **(UMDF only)**<br>
+This Module implements support for a "SimpleOrientation" sensor device using the WinRT API. This Module is a good example of how to use WinRT inside of a DMF Module.
+
+### Category: *Network*<br>
+
+[**Dmf_MobileBroadband**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_MobileBroadband.md) **(UMDF only)**<br>
+This Module implements support for a "Mobile Broadband" network device using the WinRT API. This Module is a good example of how to use WinRT inside of a DMF Module.
