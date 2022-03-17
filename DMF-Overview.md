@@ -202,8 +202,12 @@ Modules use this Module as a Child Module to create virtual HID devices. Those p
 behavior of the VHIDMINI sample in MSDN. It allows a Client to write a Virtual HID device driver that runs in both Kernel and User-mode.
 
 ### Category: *Data Structures*<br>
+
 [**Dmf_HashTable**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HashTable.md)<br>
 Provides a classic hash table. The size of the table as well as the size of each record is defined by the Client.
+
+[**Dmf_Stack**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Stack.md)<br>
+Provides a classic stack data structure. The size of the stack as well as the size of each record is defined by the Client.
 
 ### Category: *Protocols*<br>
 
