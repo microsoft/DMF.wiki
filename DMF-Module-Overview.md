@@ -44,7 +44,7 @@ This Module allows the Client to send requests to its default target. Synchronou
 [**Dmf_DeviceInterfaceTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceTarget.md)<br>
 The Module allows the Client to specify the GUID of a device interface The Module registers for a PnP Notification for when that device interface appears/disappears. When the device interface appears, the Module automatically opens the corresponding WDFIOTARGET. When the device interface disappears, the Module automatically closes the corresponding WDFIOTARGET. Methods are provided that allow the Client to send requests to that target. Furthermore, it is possible to set up a stream of asynchronous WDFREQUESTS that are automatically created/sent/received to the WDFIOTARGET.
 
-[**Dmf_DeviceInterfaceMultipleTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceMultipleTarget.md) **(KMDF only)**<br>
+[**Dmf_DeviceInterfaceMultipleTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_DeviceInterfaceMultipleTarget.md)<br>
 This Module is the similar to Dmf_DeviceInterfaceTarget but it allows a the Client to easily send requests to
 multiple instances of the same device interface. Each instance is identified using a unique handle and the Client is able to easily manage the asynchronous arrival/removal of each instance. Run-down protection is supported on a per-instance basis.  Synchronous/asynchronous and continuous requests are supported. Only KMDF is supported but like Dmf_DeviceInterfaceTarget it is possible to add support for User-mode.
 
@@ -64,11 +64,11 @@ This Module contains code that builds and send requests (read/write/IOCTL). It c
 This Module allows the Client to communicate with a Resource Hub WDFIOTARGET. The Module contains all the code need to parse the type resource and other information.
 **Dynamic: No**
 
-[**Dmf_SelfTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SelfTarget.md) **(KMDF only)**<br>
-This Module allows the Client to send requests to its own stack. Synchronous/asynchronous and continuous requests are supported.
-
 [**Dmf_SpbTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SpbTarget.md)<br>
 This Module allows the Client to communicate with any SPB target. The Client specifies the desired bus index. Methods are provided that allow the Client to read/write buffers via SPB protocol.
+
+[**Dmf_SelfTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SelfTarget.md) **(KMDF only)**<br>
+This Module allows the Client to send requests to its own stack. Synchronous/asynchronous and continuous requests are supported.
 
 [**Dmf_SerialTarget**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_SerialTarget.md) **(KMDF only)**<br>
 This Module allows the Client to specify the parameters of the Serial IO Stream target to open. Then, it provides Methods that expose the functionality of DMF_RequestStream to that Serial IO Target.
@@ -80,6 +80,9 @@ This Module allows the Client to communicate with an SPI bus that is exposed by 
 This Module allows the Client to send IOCTL buffers to a symbolic link. (This Module currently has minimal support and needs more work. Support using DMF_ContinousRequestTarget needs to be added.)
 
 ### Category: *Task Execution*<br>
+
+[**Dmf_Doorbell**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Doorbell.md)<br>
+This Module provides functionality similar to a WDFWORKITEM. However, it differs in one way: If a WORKITEM is enqueued while its callback is running, the next callback will happen synchronously. In contrast, a native WDFWORKITEM can potentially execute in parallel (and even finish before) it callback is running when the same workitem is enqueued again.
 
 [**Dmf_QueuedWorkitem**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_QueuedWorkItem.md)<br>
 This Module provides functionality similar to a WDFWORKITEM. However, it differs in these ways: 1. The deferred call will execute exactly the number of times that the Client has enqueued it. The Client does not need to track if the deferred call was already enqueued. The Module performs that housekeeping. 2. The order in which the deferred calls happen is exactly the in the order in which the calls are enqueued. 3. Client may wait for the deferred call to execute without explicitly creating and setting an event.
@@ -112,6 +115,12 @@ This Module uses DMF_Thread and DMF_BufferQueue to allow a Client to insert work
 [**Dmf_AcpiNotification**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_AcpiNotification.md) **(KMDF only)**<br>
 This Module allows a Client to register for and receive asynchronous notifications via ACPI. The Client specifies the type of notification desired, the callback function the Module should call when the notification happens and the IRQL level at which the callback function is called.
 
+[**Dmf_AcpiPepDevice**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_AcpiPepDevice.md) **(KMDF only)**<br>
+This Module allows a Client to create an ACPI PEP device. See **Dmf_AcpiPepDeviceFan**.
+
+[**Dmf_AcpiPepDeviceFan**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_AcpiPepDeviceFan.md) **(KMDF only)**<br>
+This Module allows a Client to create an ACPI PEP fan device. Use this Module as a template to create different ACPI PEP device support.
+
 [**Dmf_AlertableSleep**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_AlertableSleep.md)<br>
 This Module allows a Client to cause a thread to sleep. However, the Client can cancel that sleep at any time. It is similar to a Sleep() function except that the Sleep() can be interrupted.
 
@@ -122,17 +131,24 @@ This Module allows the Client to easily write data to the Windows Crash Dump fil
 [**Dmf_CmApi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_CmApi.md) **(UMDF only)**<br>
 This Module allows the Client to work with CM API. Methods in this Module perform common operations that require multiple steps using the CM API.
 
-[**Dmf_IoctlHandler**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_IoctlHandler.md)<br>
-This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
+[**Dmf_File**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_File.md)<br>
+This Module allows the Client to read and write files in drivers.
 
 [**Dmf_InterruptResource**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_InterruptResource.md) **(KMDF only)**<br>
 This Module allows a Client to easily connect to an interrupt and receive callbacks using any combination of ISR, DPC or PASSIVE_LEVEL callbacks. 
+
+[**Dmf_IoctlHandler**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_IoctlHandler.md)<br>
+This Module allows the Client to create a table of all the supported IOCTLs, including the minimum sizes of the input/output buffers. Each record can also specify a callback function as well as the required User-mode access rights. The Module retrieves the input/output buffers, validates them, validates access rights (optional) and then, if all those validations succeed, the corresponding callback function is called. The callback function is able to directly use the input/output buffers. In the case where the minimum buffer sizes are variable, the callback function is able to validate the length. Finally, the callback function can return STATUS_PENDING to indicate that the WDFREQUEST is held by the Client. Otherwise, the Module automatically completes the WDFREQUEST after the callback function executes.
 
 [**Dmf_NotifyUserWithEvent**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_NotifyUserWithEvent.md) **(KMDF only)**<br>
 This Module allows the Client to easily set up an event in Kernel-mode that is also accessible in User-mode. It saves the Client from having to write code that is duplicated often.
 
 [**Dmf_NotifyUserWithRequest**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_NotifyUserWithRequest.md)<br>
+NOTE: For most cases, it is best to use the more robust **Dmf_NotifyUserWithRequestMultiple** instead.
 This Module allows a Client to specify that is able to enqueue a specific number of WDFREQUESTs that are sent to the Client via an IOCTL. When the Client is ready to complete the WDFREQUESTs (because an event has occurred in the Client), a callback function is called for each pending WDFREQUEST where the Client can populate the output buffer and complete the WDFREQUEST. This programming pattern is useful when a Client wants to notify User-mode programs of events asynchronously.
+
+[**Dmf_NotifyUserWithRequestMultiple**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_NotifyUserWithRequestMultiple.md)<br>
+This Module allows a Client to specify that is able to enqueue a specific number of WDFREQUESTs that are sent to the Client via an IOCTL. When the Client is ready to complete the WDFREQUESTs (because an event has occurred in the Client), a callback function is called for each pending WDFREQUEST where the Client can populate the output buffer and complete the WDFREQUEST. This programming pattern is useful when a Client wants to notify User-mode programs of events asynchronously. This Module is a robust version of **Dmf_NotifyUserWithRequest** because it more effectively deals with callers that connect and disconnect. Also, this version allows the Client to cache data for new Clients that appear.
 
 [**Dmf_Pdo**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Pdo.md) **(KMDF only)**<br>
 This Module allows the Client to easily create and destroy PDOs.
@@ -150,10 +166,20 @@ This Module allows the Client to read the SMBIOS data which the Module retrieves
 [**Dmf_String**](https://github.com/microsoft/DMF/blob/master/Dmf/Modules.Library/DMF_String.md)<br>
 This Module contains various Methods that provide support for working with strings of various types. For example, it contains a Method that allows a Client to search a list of strings. It is anticipated that other similar Methods will be added over time.
 
+[**Dmf_UdeClient**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_UdeClient.md) **(KMDF only)**<br>
+This Module allows the Client work with the UDE interface easily. The Module contains all the boilerplate code needed to create a UDE device.
+
+[**Dmf_UefiOperation**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_UefiOperation.md)<br>
+This Module allows the Client work read/write UEFI variables. It provides a consistent interface across both Kernel and User-mode.
+
 [**Dmf_Wmi**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_Wmi.md) **(KMDF only)**<br>
 This Module allows the Client work with the WMI API easily.
 
 ### Category: *Hid*<br>
+
+[**Dmf_EyeGazeIoctl**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_EyeGazeIoctl.md) **(KMDF only)**<br>
+This Module exposes a HID devices of type "HID Eye Gaze".
+**Dynamic: No**
 
 [**Dmf_HidPortableDeviceButtons**](https://github.com/Microsoft/DMF/blob/master/Dmf/Modules.Library/Dmf_HidPortableDeviceButtons.md) **(KMDF only)**<br>
 This Module exposes a HID devices of type "HID Portable Device Buttons".
