@@ -22,6 +22,12 @@ Please send email to: dmf-feedback@microsoft.com
 
 To build DMF and the sample drivers, follow the steps [here](https://docs.microsoft.com/en-us/windows-hardware/drivers/develop/building-a-driver).
 
+**NOTE: When building with VS2022, it is necessary to run this command inside the EWDK command-line window prior to running VS2022 from the same command-line window:**
+
+`set MSBuildUserExtensionsPath=%VSINSTALLDIR%\MsBuild`
+
+This is not necessary when using "co" EWDK and VS2019.
+
 ## **Framework Documentation**<br>
 The [Documentation](https://github.com/Microsoft/DMF/tree/master/Dmf/Documentation) folder has detailed information about the framework and how to use it. Framework documentation is provided in Markdown (https://github.com/Microsoft/DMF/blob/master/Dmf/Documentation/Driver%20Module%20Framework.md) format.
 
