@@ -20,6 +20,7 @@ Please send email to: dmf-feedback@microsoft.com
 ## **Sample Drivers**<br>
 [**DmfSamples**](https://github.com/Microsoft/DMF/tree/master/DmfSamples) has all the sample drivers that show in incremental steps how to use DMF in a driver. 
 
+## **Building DMF, Unit Test Driver and Samples**<br>
 To build DMF and the sample drivers, follow the steps [here](https://docs.microsoft.com/en-us/windows-hardware/drivers/develop/building-a-driver).
 
 **Before v1.1.132, when building with VS2022, it is necessary to run this command inside the EWDK command-line window prior to running VS2022 from the same command-line window:**
