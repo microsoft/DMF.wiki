@@ -29,6 +29,46 @@ To build DMF and the sample drivers, follow the steps [here](https://docs.micros
 
 **This is not necessary when using "co" EWDK and VS2019. Nor is it necessary when building DMF v.1.1.132 or later.**
 
+## **DMF Unit Test drivers (DmfKTest/DmfUTest)**<br>
+[**DmfTest**](https://github.com/microsoft/DMF/tree/master/DmfTest) has the infrastructure for unit test drivers that test the Framework and Modules. There are two drivers, a Kernel-mode version and User-mode version.<br>
+Besides unit testing the code, these drivers serve two purposes:<br>
+* They are good examples of how to layer Modules. Each Module has a corresponding Test Module that contains only the code that executes the tests.<br>
+* The Test Modules also show examples of how to instantiate Modules and use their Methods.<br><br>
+In addition, the drivers show how to create project files and .inf files for Kernel and User-mode drivers. Specifically, you can see how to link to the DMF library statically.<br>
+### **Building the Unit Test driver**
+* Build DMF library (Dmf.sln).<br>
+* Build the DmfTest drivers (DmfTest.sln)<br>
+* (See the next section for instructions about how to build DMF and drivers.)<br>
+### Unit Test drivers Organization
+Before installing the Unit Test drivers, it is important to understand how they are designed to work. Then, installation will be relatively intuitive.<br><br>
+DmfKTest works both as a bus driver and a function driver. When DmfKTest runs as a bus driver it performs three tasks:<br>
+* Creates a PDO for the DmfKTest driver that will install and run as a function driver. This PDO will be visible in Device Manager under "DMF Sample Devices".<br>
+* Creates a PDO for the DmfUTest driver that will install and run. (It only runs as a function driver.) This PDO will be visible in Device Manager under "DMF Sample Devices".<br>
+* Finally, when DmfKTest runs as a bus driver it instantiates several Test Modules that perform unit tests inside the bus driver which simply exercise and stress the Modules and their Methods.<br>
+* **Important:** In order to run the DmfUTest driver, you must install the DmfKTest driver because the DmfUTest .inf references the HWID created by DmfKTest bus driver. (The HWID is: _{5F30A572-D79D-43EC-BD35-D5556F09CE21}\DmfUTestFunction_). In addition, the DmfUTest driver performs Unit tests against the Modules by communicating with the DmfKTest driver.<br>
+### Installing the DmfKTest drivers
+As explained above, it is first necessary to install the DmfKTest driver. It is important to understand that the DmfKTest driver is installed as a _root\ device_. It means that the PDO for this driver to install on must be created using software. To do, you can use _DevCon.exe_. It is located here:<br>
+<br>_EWDK\<Os>\content\Program Files\Windows Kits\10\Tools\<Version>\<Platform>_<br>
+For example, it is located here: _C:\EWDK\NI\content\Program Files\Windows Kits\10\Tools\10.0.22621.0\arm64_<br><br>
+Once you have _DevCon.exe_, copy it to the DUT (Device Under Test) along with the DmfKTest package built using the above steps. Then, run this command (which is shown in the .inf file):<br>
+<br>**devcon.exe install DmfKTest.inf root\DmfKTest**<br><br>
+That will install the DmfKTest driver which will run as a bus driver. You can see it in Device Manager under "DMF Sample Devices". If you select View by Connection, you will see the two PDOs it has created. Since the same .inf file is used for both the Bus version and Function version of DmfKTest, Windows will automatically install DmfKTest as a function driver as well on the PDO corresponding to: _{0ACF873A-242F-4C8B-A97D-8CA4DD9F86F1}\DmfKTestFunction_<br>
+### Installing the DmfUTest driver
+**Important:** You must first install the DmfKTest driver using the above instructions before installing the DmfUTest driver.<br><br>
+To install the DmfUTest driver, copy the DmfUTest package to the DUT. Then, using Device Manager find the PDO under DMF Sample Devices that corresponds to _{5F30A572-D79D-43EC-BD35-D5556F09CE21}\DmfUTestFunction_. Next, using Device Manager, right click the PDO and use the "Update Driver" option to install the DmfUTest Package you copied to the DUT as you would any other driver. <br><br>
+After following the above instructions, the three instances will run and communciate with each other exercising all the Modules and Methods. Keep in mind that one of the actions the DmfKTest Function driver performs is to periodically remove its child PDOs and create them again so that tear down paths in both function drivers are tested. By default this happens once an hour but can be changed to every 30 seconds using a compile time option.<br><br>
+You should not install the DmfKTest driver as a bus driver more than once. If you do, use Device Manager to uninstall the additional instances. If you have accidentally installed the DmfUTest driver using DevCon.exe, you should also remove those instances using Device Manager.<br>
+## **Building DMF, Unit Test Driver and Samples**<br>
+
+C:\EWDK\NI\content\Program Files\Windows Kits\10\Tools\10.0.22621.0\arm64
+To build DMF and the sample drivers, follow the steps [here](https://docs.microsoft.com/en-us/windows-hardware/drivers/develop/building-a-driver).
+
+**Before v1.1.132, when building with VS2022, it is necessary to run this command inside the EWDK command-line window prior to running VS2022 from the same command-line window:**
+
+`set MSBuildUserExtensionsPath=%VSINSTALLDIR%\MsBuild`
+
+**This is not necessary when using "co" EWDK and VS2019. Nor is it necessary when building DMF v.1.1.132 or later.**
+
 ## **Framework Documentation**<br>
 The [Documentation](https://github.com/Microsoft/DMF/tree/master/Dmf/Documentation) folder has detailed information about the framework and how to use it. Framework documentation is provided in Markdown (https://github.com/Microsoft/DMF/blob/master/Dmf/Documentation/Driver%20Module%20Framework.md) format.
 
