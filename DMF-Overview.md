@@ -47,6 +47,7 @@ DmfKTest works both as a bus driver and a function driver. When DmfKTest runs as
 * Finally, when DmfKTest runs as a bus driver it instantiates several Test Modules that perform unit tests inside the bus driver which simply exercise and stress the Modules and their Methods.<br>
 * **Important:** In order to run the DmfUTest driver, you must install the DmfKTest driver because the DmfUTest .inf references the HWID created by DmfKTest bus driver. (The HWID is: _{5F30A572-D79D-43EC-BD35-D5556F09CE21}\DmfUTestFunction_). In addition, the DmfUTest driver performs Unit tests against the Modules by communicating with the DmfKTest driver.<br>
 ### Installing the DmfKTest drivers
+**Important: The machine where the drivers are installed must be set to allow test signed drivers.** (Run this command: **bcdedit /set testsigning on**). Also, be sure to compile the drivers using the appropriate platform setting (X64/ARM64).<br><br>
 As explained above, it is first necessary to install the DmfKTest driver. It is important to understand that the DmfKTest driver is installed as a _root\ device_. It means that the PDO for this driver to install on must be created using software. To do, you can use _DevCon.exe_. It is located here:<br>
 <br>_EWDK\<Os>\content\Program Files\Windows Kits\10\Tools\<Version>\<Platform>_<br>
 For example, it is located here: _C:\EWDK\NI\content\Program Files\Windows Kits\10\Tools\10.0.22621.0\arm64_<br><br>
